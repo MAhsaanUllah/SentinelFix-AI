@@ -1,0 +1,13 @@
+name: Secure-Commit Flow
+description: "Full automation flow from scanning to fixing."
+config:
+  trigger:
+    - type: "mention"
+  agents:
+    - agent: "security_sentinel"
+    - agent: "remediation_agent"
+  prompt: |
+    When you are mentioned:
+    1. First, call 'security_sentinel' to scan the current branch for security issues.
+    2. If any issues are found, pass the details to 'remediation_agent' to generate a fix.
+    3. The flow is successful when a Merge Request with the fix is created.
