@@ -6,3 +6,4 @@ activate_agents:
   script:
     - echo "GitLab Duo Agents are being indexed..."
     - echo "SentinelFix AI is coming online!"
+    
