@@ -4,5 +4,4 @@ stages:
 activate_agents:
   stage: setup
   script:
-    - echo "GitLab Duo Agents are being indexed..."
-    - echo "SentinelFix AI is coming online!"
+    - echo "Activating Agents in the ROOT directory!"
