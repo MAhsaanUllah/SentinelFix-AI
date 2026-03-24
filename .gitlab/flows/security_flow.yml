@@ -1,5 +1,5 @@
-name: Secure-Commit Flow
-description: "Full automation flow from scanning to fixing."
+name: ai-security-flow
+description: "End-to-end security flow: Scan -> Fix -> MR."
 config:
   trigger:
     - type: "mention"
@@ -7,7 +7,7 @@ config:
     - agent: "security_sentinel"
     - agent: "remediation_agent"
   prompt: |
-    When you are mentioned:
-    1. First, call 'security_sentinel' to scan the current branch for security issues.
-    2. If any issues are found, pass the details to 'remediation_agent' to generate a fix.
-    3. The flow is successful when a Merge Request with the fix is created.
+    When you are mentioned (@ai-security-flow):
+    1. First, call 'security_sentinel' to scan the project.
+    2. If issues are found, pass them to 'remediation_agent' to generate a fix and a Merge Request.
+    3. Confirm to the user once the scan is complete and the MR is created.
